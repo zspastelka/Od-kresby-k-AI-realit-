@@ -175,6 +175,40 @@ button:hover {
 
 
   
+
+/* CO JSME SI Z PROJEKTU ODNESLI */
+.learning-outcome {
+  background: #fff;
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin: 0 0 25px;
+}
+.learning-outcome h2 {
+  margin: 0 0 15px;
+  text-align: center;
+  font-size: 22px;
+  color: #333;
+}
+.learning-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+.learning-item {
+  background: #f4f6f8;
+  border-radius: 8px;
+  padding: 14px;
+}
+.learning-item h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  color: #315f91;
+}
+.learning-item p {
+  margin: 0;
+  line-height: 1.5;
+}
+
 </style>
 </head>
 
@@ -209,19 +243,23 @@ button:hover {
   <div id="legend">
     <div class="legend-item"><div class="legend-color" style="background:#2ecc71"></div> AI výstup odpovídá původnímu návrhu </div>
     <div class="legend-item"><div class="legend-color" style="background:#f1c40f"></div>AI návrh částečně změnila</div>
-    <div class="legend-item"><div class="legend-color" style="background:#e74c3c"></div>AI výstup je chybný / zavádějící</div>
+    <div c<section class="learning-outcome">
+  <h2>Co jsme si z projektu odnesli</h2>
+  <div class="learning-columns">
+    <div class="learning-item">
+      <h3>Co jsme dělali</h3>
+      <p>Navrhli a nakreslili jsme postavy v oblečení pro ZOH 2026 a pomocí AI jsme je oživili. Potom jsme porovnávali původní návrhy s výslednými obrázky.</p>
+    </div>
+    <div class="learning-item">
+      <h3>Co jsme se naučili</h3>
+      <p>Všímat si, v čem se výsledek AI shoduje s naším návrhem a co se změnilo. Sledovali jsme také, kdy AI vytvořila chybný nebo zavádějící detail.</p>
+    </div>
+    <div class="learning-item">
+      <h3>Co jsme si uvědomili</h3>
+      <p>AI nemusí přesně splnit naše zadání. I když výsledek vypadá působivě, je důležité ho porovnat s původním záměrem a kriticky posoudit.</p>
+    </div>
   </div>
-
-
-
-
-  
-<div id="method">
-<b class="method-label" style="display:block;margin:0 0 7px">Jak jsme pracovali:</b>
-<div style="line-height:1.55">Navrhli jsme a nakreslili postavy v oblečení pro ZOH 2026, a poté jsme je díky AI oživili. Následně jsme kriticky posuzovali na základě dotazníku a společné diskuze shodu, změny a možné zavádějící prvky.
-Výsledky hodnocení jsou znázorněny barvou rámečku u jednotlivých obrázků.</div>
- 
-</div>
+</section>
 
 <div class="grid" id="board"></div>
 
