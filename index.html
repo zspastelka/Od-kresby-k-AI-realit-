@@ -209,6 +209,70 @@ button:hover {
   line-height: 1.5;
 }
 
+
+
+/* DOPLNĚNÉ VÝUKOVÉ ČÁSTI – zachovávají stávající vzhled stránky */
+.lesson-section {
+  background: #fff;
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin: 20px 0;
+}
+.lesson-section h2 {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 22px;
+  color: #333;
+}
+.lesson-section h3 {
+  color: #315f91;
+  margin: 16px 0 8px;
+  font-size: 17px;
+}
+.lesson-section p,
+.lesson-section li {
+  line-height: 1.55;
+}
+.lesson-section .lesson-note {
+  background: #f4f6f8;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 12px 0;
+}
+.lesson-section .worksheet-line {
+  border-bottom: 1px solid #999;
+  min-height: 25px;
+  margin: 5px 0 10px;
+}
+.quiz-question {
+  background: #f4f6f8;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 12px 0;
+}
+.quiz-question p {
+  margin: 0 0 8px;
+  font-weight: bold;
+}
+.quiz-question label {
+  display: block;
+  margin: 7px 0;
+  cursor: pointer;
+}
+.quiz-feedback {
+  margin-top: 8px;
+  font-weight: bold;
+}
+.quiz-correct { color: #218838; }
+.quiz-wrong { color: #b02a37; }
+#quiz-result {
+  background: #eef3ff;
+  border-left: 6px solid #4a90e2;
+  padding: 12px 15px;
+  margin-top: 15px;
+  display: none;
+}
+
 </style>
 </head>
 
@@ -272,6 +336,110 @@ button:hover {
 </section>
 
 <div class="grid" id="board"></div>
+
+
+<section class="lesson-section" id="vyukovy-material">
+  <h2>1. Poznej téma – Jak AI mění kresby?</h2>
+  <p>Umělá inteligence dnes dokáže vytvářet a upravovat obrázky. Člověk jí může zadat, jak má obrázek vypadat, nebo jí poskytnout vlastní kresbu, kterou chce převést do jiné podoby.</p>
+  <p>V našem projektu jsme nejprve navrhli a nakreslili postavy v oblečení pro zimní olympijské hry 2026. Potom jsme pomocí AI zkusili naše návrhy převést do realistické podoby. Výsledky jsme porovnávali s původními kresbami a hodnotili, zda AI dodržela naše zadání.</p>
+  <div class="lesson-note">
+    <strong>Co je důležité vědět?</strong>
+    <ul>
+      <li>AI může při úpravě obrázku zachovat hlavní motiv, ale změnit některé detaily.</li>
+      <li>Může doplnit prvky, které v původní kresbě vůbec nebyly.</li>
+      <li>Výsledek ovlivňuje zadání, které člověk AI poskytne.</li>
+      <li>I realisticky vypadající obrázek nemusí odpovídat původní představě autora.</li>
+    </ul>
+  </div>
+  <h3>Zapamatuj si</h3>
+  <p>Obrázek vytvořený nebo upravený pomocí AI není automaticky přesnou kopií původního návrhu. Vždy je důležité výsledek zkontrolovat a porovnat se zadáním.</p>
+</section>
+
+<section class="lesson-section" id="prakticky-ukol">
+  <h2>2. Vyzkoušej si – Kresba versus AI</h2>
+  <p>Prohlédni si galerii původních kreseb a jejich AI podob. Vyber si alespoň dva příklady a porovnej, jak umělá inteligence s návrhem pracovala.</p>
+  <h3>Tvůj úkol</h3>
+  <ol>
+    <li>Vyber si dvě dvojice obrázků z galerie – původní kresbu a její AI podobu.</li>
+    <li>Najdi alespoň dvě věci, které AI zachovala.</li>
+    <li>Najdi alespoň dvě věci, které změnila, vynechala nebo doplnila.</li>
+    <li>Podívej se na barevné označení rámečku a porovnej ho se svým hodnocením.</li>
+    <li>Navrhni, jak by šlo zadání pro AI upravit, aby lépe respektovala původní návrh.</li>
+  </ol>
+  <div class="lesson-note">
+    <strong>Otázka k zamyšlení:</strong> Když AI vytvoří krásný a realistický obrázek, znamená to automaticky, že správně splnila zadání? Vysvětli svůj názor.
+  </div>
+</section>
+
+<section class="lesson-section" id="pracovni-list">
+  <h2>3. Procvič si – Pracovní list</h2>
+  <p><strong>Jméno:</strong> ______________________________ &nbsp; <strong>Třída:</strong> __________</p>
+  <h3>Úkol 1: Doplň chybějící slova</h3>
+  <p>Umělá inteligence může při úpravě obrázku některé detaily __________, __________ nebo úplně __________.</p>
+  <div class="worksheet-line"></div>
+  <h3>Úkol 2: Pravda, nebo nepravda?</h3>
+  <p>Označ, zda jsou tvrzení pravdivá (P), nebo nepravdivá (N).</p>
+  <ol>
+    <li>AI vždy zachová všechny detaily původní kresby. &nbsp; P / N</li>
+    <li>Výsledek může ovlivnit zadání, které člověk AI poskytne. &nbsp; P / N</li>
+    <li>AI může do obrázku doplnit prvky, které autor nenakreslil. &nbsp; P / N</li>
+    <li>Realistický obrázek musí vždy přesně odpovídat původnímu návrhu. &nbsp; P / N</li>
+  </ol>
+  <h3>Úkol 3: Porovnej kresbu a její AI podobu</h3>
+  <p>Vyber si jednu dvojici obrázků z galerie a odpověz:</p>
+  <p>Co AI zachovala?</p><div class="worksheet-line"></div><div class="worksheet-line"></div>
+  <p>Co změnila nebo doplnila?</p><div class="worksheet-line"></div><div class="worksheet-line"></div>
+  <p>Odpovídá výsledek původnímu návrhu? Proč?</p><div class="worksheet-line"></div><div class="worksheet-line"></div>
+  <h3>Úkol 4: Zamysli se</h3>
+  <p>Proč je důležité, aby člověk zkontroloval obrázek vytvořený pomocí AI?</p>
+  <div class="worksheet-line"></div><div class="worksheet-line"></div><div class="worksheet-line"></div>
+  <p><em>Pracovní list můžeš vyplnit přímo do sešitu nebo si ho vytisknout z prohlížeče.</em></p>
+</section>
+
+<section class="lesson-section" id="overeni-znalosti">
+  <h2>4. Ověř si znalosti – Závěrečný kvíz</h2>
+  <p>Vyber u každé otázky jednu správnou odpověď. Na konci si můžeš zobrazit výsledek i vysvětlení.</p>
+  <form id="ai-quiz">
+    <div class="quiz-question" data-answer="b" data-explanation="AI může při úpravě obrázku některé části zachovat, ale jiné změnit nebo doplnit.">
+      <p>1. Co se může stát, když AI upravuje původní kresbu?</p>
+      <label><input type="radio" name="q1" value="a"> Vždy zachová všechny detaily.</label>
+      <label><input type="radio" name="q1" value="b"> Některé části může změnit nebo doplnit.</label>
+      <label><input type="radio" name="q1" value="c"> Nemůže změnit vůbec nic.</label>
+      <div class="quiz-feedback"></div>
+    </div>
+    <div class="quiz-question" data-answer="a" data-explanation="Zadání pomáhá AI pochopit, jak má výsledný obrázek vypadat.">
+      <p>2. Co může ovlivnit výsledek vytvořený AI?</p>
+      <label><input type="radio" name="q2" value="a"> Zadání, které člověk AI poskytne.</label>
+      <label><input type="radio" name="q2" value="b"> Pouze velikost monitoru.</label>
+      <label><input type="radio" name="q2" value="c"> Počet lidí v místnosti.</label>
+      <div class="quiz-feedback"></div>
+    </div>
+    <div class="quiz-question" data-answer="c" data-explanation="Realistický vzhled ještě neznamená, že obrázek odpovídá původnímu návrhu.">
+      <p>3. Znamená realistický vzhled, že AI správně splnila zadání?</p>
+      <label><input type="radio" name="q3" value="a"> Ano, vždy.</label>
+      <label><input type="radio" name="q3" value="b"> Ano, pokud je obrázek barevný.</label>
+      <label><input type="radio" name="q3" value="c"> Ne, výsledek musíme porovnat se zadáním.</label>
+      <div class="quiz-feedback"></div>
+    </div>
+    <div class="quiz-question" data-answer="b" data-explanation="Porovnáním zjistíme, které prvky AI zachovala a které změnila nebo doplnila.">
+      <p>4. Proč porovnáváme původní kresbu s AI podobou?</p>
+      <label><input type="radio" name="q4" value="a"> Abychom zjistili, který obrázek je větší.</label>
+      <label><input type="radio" name="q4" value="b"> Abychom odhalili zachované a změněné prvky.</label>
+      <label><input type="radio" name="q4" value="c"> Protože původní kresba není důležitá.</label>
+      <div class="quiz-feedback"></div>
+    </div>
+    <div class="quiz-question" data-answer="a" data-explanation="Člověk musí výsledek zkontrolovat a rozhodnout, zda odpovídá jeho záměru.">
+      <p>5. Kdo má zkontrolovat, zda výsledek AI odpovídá zadání?</p>
+      <label><input type="radio" name="q5" value="a"> Člověk, který výsledek použije.</label>
+      <label><input type="radio" name="q5" value="b"> Nikdo, AI se nikdy nemýlí.</label>
+      <label><input type="radio" name="q5" value="c"> Pouze počítač.</label>
+      <div class="quiz-feedback"></div>
+    </div>
+    <button type="button" id="check-quiz">Vyhodnotit kvíz</button>
+    <button type="reset" id="reset-quiz">Zkusit znovu</button>
+    <div id="quiz-result" aria-live="polite"></div>
+  </form>
+</section>
 
 <div id="viewer">
   <div id="close" onclick="closeViewer()">✖</div>
@@ -372,6 +540,50 @@ img.onclick = () => {
 function closeViewer(){
   document.getElementById("viewer").style.display = "none";
 }
+
+
+
+// ZÁVĚREČNÝ KVÍZ
+document.getElementById("check-quiz").addEventListener("click", function () {
+  const questions = document.querySelectorAll("#ai-quiz .quiz-question");
+  let score = 0;
+  let unanswered = 0;
+
+  questions.forEach((question) => {
+    const selected = question.querySelector("input[type=radio]:checked");
+    const feedback = question.querySelector(".quiz-feedback");
+    const correct = question.dataset.answer;
+
+    if (!selected) {
+      unanswered++;
+      feedback.textContent = "Zatím bez odpovědi.";
+      feedback.className = "quiz-feedback quiz-wrong";
+    } else if (selected.value === correct) {
+      score++;
+      feedback.textContent = "Správně! " + question.dataset.explanation;
+      feedback.className = "quiz-feedback quiz-correct";
+    } else {
+      feedback.textContent = "To není správně. " + question.dataset.explanation;
+      feedback.className = "quiz-feedback quiz-wrong";
+    }
+  });
+
+  const result = document.getElementById("quiz-result");
+  result.style.display = "block";
+  result.textContent = unanswered
+    ? "Odpověděl/a jsi na " + (questions.length - unanswered) + " z " + questions.length + " otázek. Zatím máš " + score + " správných odpovědí. Doplň zbývající otázky a kvíz vyhodnoť znovu."
+    : "Tvůj výsledek: " + score + " z " + questions.length + " správných odpovědí.";
+});
+
+document.getElementById("ai-quiz").addEventListener("reset", function () {
+  document.querySelectorAll("#ai-quiz .quiz-feedback").forEach((item) => {
+    item.textContent = "";
+    item.className = "quiz-feedback";
+  });
+  const result = document.getElementById("quiz-result");
+  result.style.display = "none";
+  result.textContent = "";
+});
 
 </script>
 
