@@ -273,6 +273,17 @@ button:hover {
   display: none;
 }
 
+
+/* TISK PRACOVNÍHO LISTU */
+@media print {
+  body { background: #fff; padding: 0; }
+  body * { visibility: hidden; }
+  #pracovni-list, #pracovni-list * { visibility: visible; }
+  #pracovni-list { position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 10px; box-sizing: border-box; }
+  #pracovni-list button { display: none; }
+  #pracovni-list .worksheet-line { min-height: 28px; }
+}
+
 </style>
 </head>
 
@@ -338,67 +349,80 @@ button:hover {
 <div class="grid" id="board"></div>
 
 
+
 <section class="lesson-section" id="vyukovy-material">
   <h2>1. Poznej téma – Jak AI mění kresby?</h2>
-  <p>Umělá inteligence dnes dokáže vytvářet a upravovat obrázky. Člověk jí může zadat, jak má obrázek vypadat, nebo jí poskytnout vlastní kresbu, kterou chce převést do jiné podoby.</p>
-  <p>V našem projektu jsme nejprve navrhli a nakreslili postavy v oblečení pro zimní olympijské hry 2026. Potom jsme pomocí AI zkusili naše návrhy převést do realistické podoby. Výsledky jsme porovnávali s původními kresbami a hodnotili, zda AI dodržela naše zadání.</p>
   <div class="lesson-note">
-    <strong>Co je důležité vědět?</strong>
-    <ul>
-      <li>AI může při úpravě obrázku zachovat hlavní motiv, ale změnit některé detaily.</li>
-      <li>Může doplnit prvky, které v původní kresbě vůbec nebyly.</li>
-      <li>Výsledek ovlivňuje zadání, které člověk AI poskytne.</li>
-      <li>I realisticky vypadající obrázek nemusí odpovídat původní představě autora.</li>
-    </ul>
+    <strong>Cíl lekce:</strong> Naučíš se porovnat původní kresbu s obrázkem upraveným pomocí AI, rozpoznat změny a vysvětlit, proč je důležité výsledek kontrolovat.
+  </div>
+  <p>Umělá inteligence dokáže podle zadání vytvářet nové obrázky nebo upravovat ty, které jí člověk poskytne. Může například změnit styl kresby, doplnit pozadí nebo převést jednoduchý návrh do realisticky vypadající podoby.</p>
+  <p>V našem projektu žáci 7. A nejprve navrhli a nakreslili postavy v oblečení pro zimní olympijské hry 2026. Potom pomocí AI převedli své návrhy do jiné podoby. Výsledky porovnávali s původními kresbami a hodnotili, zda AI dodržela jejich představu.</p>
+  <h3>Na co si dát při práci s AI pozor?</h3>
+  <ul>
+    <li><strong>Zachování:</strong> AI může správně převzít hlavní postavu, barvy nebo oblečení.</li>
+    <li><strong>Změna:</strong> Některé detaily může pozměnit, vynechat nebo zobrazit jinak.</li>
+    <li><strong>Doplnění:</strong> Do obrázku může přidat něco, co v původním návrhu nebylo.</li>
+    <li><strong>Kontrola:</strong> Pěkný a realistický výsledek ještě neznamená, že odpovídá zadání.</li>
+  </ul>
+  <div class="lesson-note">
+    <strong>Důležité slovo – prompt:</strong> Prompt je pokyn nebo zadání, které člověk napíše AI. Čím jasněji popíše, co chce, tím lépe může AI jeho záměr pochopit. Ani podrobné zadání ale nezaručuje dokonalý výsledek.
   </div>
   <h3>Zapamatuj si</h3>
-  <p>Obrázek vytvořený nebo upravený pomocí AI není automaticky přesnou kopií původního návrhu. Vždy je důležité výsledek zkontrolovat a porovnat se zadáním.</p>
+  <p>AI je pomocník při tvorbě, ne záruka přesného výsledku. Za kontrolu a posouzení vytvořeného obrázku odpovídá člověk.</p>
 </section>
 
 <section class="lesson-section" id="prakticky-ukol">
-  <h2>2. Vyzkoušej si – Kresba versus AI</h2>
-  <p>Prohlédni si galerii původních kreseb a jejich AI podob. Vyber si alespoň dva příklady a porovnej, jak umělá inteligence s návrhem pracovala.</p>
-  <h3>Tvůj úkol</h3>
+  <h2>2. Prozkoumej – Kresba versus AI</h2>
+  <p>Prohlédni si galerii výše. U každé ukázky můžeš otevřít původní kresbu a tlačítkem zobrazit také její vyhodnocení. Vyber si alespoň dvě dvojice a pracuj podle následujících kroků.</p>
+  <h3>Badatelský úkol</h3>
   <ol>
-    <li>Vyber si dvě dvojice obrázků z galerie – původní kresbu a její AI podobu.</li>
-    <li>Najdi alespoň dvě věci, které AI zachovala.</li>
-    <li>Najdi alespoň dvě věci, které změnila, vynechala nebo doplnila.</li>
-    <li>Podívej se na barevné označení rámečku a porovnej ho se svým hodnocením.</li>
-    <li>Navrhni, jak by šlo zadání pro AI upravit, aby lépe respektovala původní návrh.</li>
+    <li>Popiš, co je hlavním motivem původní kresby.</li>
+    <li>Najdi alespoň dva prvky, které AI zachovala.</li>
+    <li>Najdi alespoň dva prvky, které změnila, vynechala nebo doplnila.</li>
+    <li>Porovnej své hodnocení s barevným označením rámečku.</li>
+    <li>Rozhodni, zda AI splnila původní záměr autora. Svůj názor zdůvodni.</li>
   </ol>
+  <h3>Malá výzva – napiš lepší zadání</h3>
+  <p>Představ si, že chceš, aby AI převedla jednoduchou kresbu do realistického obrázku, ale zachovala všechny důležité prvky. Zkus napsat zadání, které bude co nejpřesnější.</p>
   <div class="lesson-note">
-    <strong>Otázka k zamyšlení:</strong> Když AI vytvoří krásný a realistický obrázek, znamená to automaticky, že správně splnila zadání? Vysvětli svůj názor.
+    <strong>Pomůcka pro tvorbu promptu:</strong><br>
+    1. Co má být na obrázku? (postava, předmět, prostředí)<br>
+    2. Jaké důležité vlastnosti musí zůstat? (barvy, oblečení, počet prvků, výraz)<br>
+    3. Jak má obrázek vypadat? (realisticky, jako ilustrace, komiksově)<br>
+    4. Co AI nesmí změnit nebo přidat?
   </div>
+  <p><strong>Můj prompt:</strong></p>
+  <div class="worksheet-line"></div><div class="worksheet-line"></div><div class="worksheet-line"></div>
+  <p><strong>Otázka k zamyšlení:</strong> Kdyby AI vytvořila krásný obrázek, ale změnila důležitou část tvého návrhu, považoval/a bys úkol za splněný? Proč?</p>
 </section>
 
 <section class="lesson-section" id="pracovni-list">
-  <h2>3. Procvič si – Pracovní list</h2>
+  <h2>3. Pracovní list – Co AI zachovala a co změnila?</h2>
   <p><strong>Jméno:</strong> ______________________________ &nbsp; <strong>Třída:</strong> __________</p>
-  <h3>Úkol 1: Doplň chybějící slova</h3>
-  <p>Umělá inteligence může při úpravě obrázku některé detaily __________, __________ nebo úplně __________.</p>
-  <div class="worksheet-line"></div>
+  <p>Pracuj s ukázkami v galerii a odpověz na otázky. Pracovní list můžeš vyplnit přímo na stránce nebo vytisknout.</p>
+  <h3>Úkol 1: Doplň pojmy</h3>
+  <p>Zadání, které člověk napíše umělé inteligenci, se nazývá __________. AI může při úpravě obrázku některé prvky zachovat, jiné __________ nebo nově __________.</p>
   <h3>Úkol 2: Pravda, nebo nepravda?</h3>
-  <p>Označ, zda jsou tvrzení pravdivá (P), nebo nepravdivá (N).</p>
   <ol>
     <li>AI vždy zachová všechny detaily původní kresby. &nbsp; P / N</li>
     <li>Výsledek může ovlivnit zadání, které člověk AI poskytne. &nbsp; P / N</li>
     <li>AI může do obrázku doplnit prvky, které autor nenakreslil. &nbsp; P / N</li>
-    <li>Realistický obrázek musí vždy přesně odpovídat původnímu návrhu. &nbsp; P / N</li>
+    <li>Realistický obrázek automaticky znamená, že AI splnila zadání. &nbsp; P / N</li>
   </ol>
-  <h3>Úkol 3: Porovnej kresbu a její AI podobu</h3>
-  <p>Vyber si jednu dvojici obrázků z galerie a odpověz:</p>
+  <h3>Úkol 3: Prozkoumej jednu dvojici</h3>
+  <p>Kterou dvojici obrázků sis vybral/a?</p><div class="worksheet-line"></div>
   <p>Co AI zachovala?</p><div class="worksheet-line"></div><div class="worksheet-line"></div>
-  <p>Co změnila nebo doplnila?</p><div class="worksheet-line"></div><div class="worksheet-line"></div>
-  <p>Odpovídá výsledek původnímu návrhu? Proč?</p><div class="worksheet-line"></div><div class="worksheet-line"></div>
-  <h3>Úkol 4: Zamysli se</h3>
-  <p>Proč je důležité, aby člověk zkontroloval obrázek vytvořený pomocí AI?</p>
-  <div class="worksheet-line"></div><div class="worksheet-line"></div><div class="worksheet-line"></div>
-  <p><em>Pracovní list můžeš vyplnit přímo do sešitu nebo si ho vytisknout z prohlížeče.</em></p>
+  <p>Co změnila, vynechala nebo doplnila?</p><div class="worksheet-line"></div><div class="worksheet-line"></div>
+  <p>Odpovídá výsledek původní kresbě? Vysvětli proč.</p><div class="worksheet-line"></div><div class="worksheet-line"></div>
+  <h3>Úkol 4: Přemýšlej jako autor</h3>
+  <p>Napiš jednu větu, kterou bys doplnil/a do zadání, aby AI lépe zachovala původní návrh.</p>
+  <div class="worksheet-line"></div><div class="worksheet-line"></div>
+  <button type="button" onclick="window.print()">Vytisknout pracovní list</button>
 </section>
 
 <section class="lesson-section" id="overeni-znalosti">
   <h2>4. Ověř si znalosti – Závěrečný kvíz</h2>
-  <p>Vyber u každé otázky jednu správnou odpověď. Na konci si můžeš zobrazit výsledek i vysvětlení.</p>
+  <p>Vyber u každé otázky jednu správnou odpověď. Po vyhodnocení se zobrazí nejen výsledek, ale také vysvětlení.</p>
   <form id="ai-quiz">
     <div class="quiz-question" data-answer="b" data-explanation="AI může při úpravě obrázku některé části zachovat, ale jiné změnit nebo doplnit.">
       <p>1. Co se může stát, když AI upravuje původní kresbu?</p>
@@ -407,11 +431,11 @@ button:hover {
       <label><input type="radio" name="q1" value="c"> Nemůže změnit vůbec nic.</label>
       <div class="quiz-feedback"></div>
     </div>
-    <div class="quiz-question" data-answer="a" data-explanation="Zadání pomáhá AI pochopit, jak má výsledný obrázek vypadat.">
-      <p>2. Co může ovlivnit výsledek vytvořený AI?</p>
-      <label><input type="radio" name="q2" value="a"> Zadání, které člověk AI poskytne.</label>
-      <label><input type="radio" name="q2" value="b"> Pouze velikost monitoru.</label>
-      <label><input type="radio" name="q2" value="c"> Počet lidí v místnosti.</label>
+    <div class="quiz-question" data-answer="a" data-explanation="Prompt je pokyn nebo zadání, které člověk poskytne AI.">
+      <p>2. Co znamená slovo prompt?</p>
+      <label><input type="radio" name="q2" value="a"> Pokyn nebo zadání pro AI.</label>
+      <label><input type="radio" name="q2" value="b"> Název programu na úpravu fotografií.</label>
+      <label><input type="radio" name="q2" value="c"> Hotový obrázek vytvořený AI.</label>
       <div class="quiz-feedback"></div>
     </div>
     <div class="quiz-question" data-answer="c" data-explanation="Realistický vzhled ještě neznamená, že obrázek odpovídá původnímu návrhu.">
