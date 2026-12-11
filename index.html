@@ -127,6 +127,16 @@ body {
 
 
 
+/* INTERAKTIVNÍ HODNOCENÍ AI */
+.rating-task{margin-top:12px;padding:12px;background:#f4f6f8;border-radius:8px;text-align:left}
+.rating-task p{margin:0 0 9px;font-weight:bold}
+.rating-options{display:grid;gap:6px}
+.rating-options button{width:100%;margin:0;padding:9px;border:1px solid #cbd3dc;background:#fff;text-align:left}
+.rating-options button.selected{outline:2px solid #315f91;background:#eaf1f8}
+.rating-feedback{display:none;margin-top:10px;padding:10px;border-radius:7px;line-height:1.45;background:#fff}
+.rating-feedback.visible{display:block}
+.rating-reveal{margin-top:8px;background:#315f91;color:#fff}
+
 /* BUTTONY */
 button {
   margin: 5px;
@@ -589,9 +599,39 @@ img.onclick = () => {
 
 
 
-  const btnSolution = document.createElement("button");
-  btnSolution.textContent = "🔍 Dotazník";
+  const task = document.createElement("div");
+  task.className = "rating-task";
+  task.innerHTML = `
+    <p>Jak dobře podle tebe AI zvládla původní návrh?</p>
+    <div class="rating-options">
+      <button type="button" data-choice="green">🟢 Odpovídá návrhu</button>
+      <button type="button" data-choice="yellow">🟡 Částečně změnila návrh</button>
+      <button type="button" data-choice="red">🔴 Výsledek je chybný nebo zavádějící</button>
+    </div>
+    <div class="rating-feedback" aria-live="polite"></div>
+  `;
 
+  const choices = task.querySelectorAll(".rating-options button");
+  const feedback = task.querySelector(".rating-feedback");
+  choices.forEach((choice) => {
+    choice.addEventListener("click", () => {
+      choices.forEach((button) => button.classList.remove("selected"));
+      choice.classList.add("selected");
+      const selected = choice.dataset.choice;
+      const actual = borders[i] === "#2ecc71" ? "green" : borders[i] === "#f1c40f" ? "yellow" : "red";
+      const labels = {
+        green: "AI výstup odpovídá původnímu návrhu.",
+        yellow: "AI návrh částečně změnila.",
+        red: "AI výstup je chybný nebo zavádějící."
+      };
+      feedback.classList.add("visible");
+      feedback.innerHTML = "<strong>" + (selected === actual ? "Tvoje hodnocení souhlasí s hodnocením projektu." : "Tvoje hodnocení se liší od hodnocení projektu.") + "</strong>Hodnocení této ukázky: " + labels[actual];
+    });
+  });
+
+  const btnSolution = document.createElement("button");
+  btnSolution.className = "rating-reveal";
+  btnSolution.textContent = "Zobrazit žákovské hodnocení";
   btnSolution.onclick = () => {
     document.getElementById("bigImg").src = solutions[i];
     document.getElementById("viewer").style.display = "flex";
@@ -599,6 +639,7 @@ img.onclick = () => {
 
   box.appendChild(title);
   box.appendChild(imgBox);
+  box.appendChild(task);
   box.appendChild(btnSolution);
 
   board.appendChild(box);
