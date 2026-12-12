@@ -446,6 +446,22 @@ button{border-radius:9px;padding:10px 15px;font-size:14px;font-weight:bold;backg
   .learning-outcome,.atelier,.lesson-menu,.lesson-section{padding:15px}
 }
 
+
+/* DOROVNÁNÍ ZÁHLAVÍ A ZAROVNÁNÍ PODLE REFERENČNÍ STRÁNKY */
+.wrap{max-width:1120px;margin:0 auto}
+.header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 auto 22px;flex-wrap:nowrap}
+.header-left img,.header-right img{height:auto;max-height:58px;max-width:150px;object-fit:contain}
+.header-left,.header-right{flex:0 0 auto}
+.header-center{flex:1;min-width:0}
+.page-title{font-size:clamp(25px,4vw,38px);line-height:1.15;margin:0;text-align:center;color:#1f4771}
+.page-subtitle{text-align:center;color:#526174;margin:8px 0 22px;font-size:18px}
+@media(max-width:650px){
+ .header{gap:8px;margin:0 auto 22px}
+ .header-left img,.header-right img{max-width:85px;max-height:42px}
+ .support-text{font-size:9px}
+ .page-subtitle{font-size:16px}
+}
+
 </style>
 </head>
 
