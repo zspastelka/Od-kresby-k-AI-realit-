@@ -2,6 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Od kresby k AI realitě</title>
 
 <style>
@@ -367,6 +368,53 @@ button:hover {
 .atelier-small{font-size:12px;color:#64748b;margin-top:8px}
 @media(max-width:760px){.atelier{padding:15px}.atelier-layout{grid-template-columns:1fr}.atelier-art{min-height:210px}.atelier-art img{max-height:390px}}
 
+
+/* VIZUÁLNÍ SJEDNOCENÍ S MATERIÁLEM ODHALUJEME NESROVNALOSTI */
+:root{--blue:#245b91;--blue2:#eaf2fb;--ink:#243247;--muted:#64748b;--line:#dce5ef;--bg:#f4f6f8}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto}
+.header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 auto 18px;flex-wrap:nowrap}
+.header-left img,.header-right img{height:auto;max-height:58px;max-width:150px;object-fit:contain}
+.support-text{font-size:11px;color:var(--muted)}
+.header-left{text-align:left}.header-right{text-align:right}
+.page-title{font-size:clamp(25px,4vw,38px);line-height:1.15;margin:0;text-align:center;color:#1f4771}
+.page-subtitle{text-align:center;color:#526174;margin:8px 0 22px;font-size:18px}
+#legend{background:var(--blue2);border:1px solid #d6e5f6;border-radius:16px;padding:15px 20px;margin:0 auto 18px;width:fit-content;max-width:100%;text-align:left}
+.legend-item{display:flex;align-items:center;gap:10px;margin:5px 0;line-height:1.4}
+.legend-color{flex:0 0 20px;width:20px;height:20px;border-radius:5px;border:1px solid #b8c5d3;margin:0}
+.learning-outcome,.atelier,.lesson-menu,.lesson-section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:0 auto 18px;box-shadow:0 3px 12px #20334a0a}
+.learning-outcome h2,.lesson-menu h2,.lesson-section h2{color:#234f7e}
+.learning-item{background:#f5f8fc;border:1px solid var(--line);border-radius:10px}
+.learning-item h3,.lesson-section h3{color:#315f91}
+.grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.case{border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 2px 8px #20334a0a}
+.case img{border-radius:9px;background:#edf1f5}
+.rating-task{background:#f5f8fc;border:1px solid var(--line);border-radius:10px}
+.rating-options button{border:1px solid #d5e0eb;border-radius:8px;color:#29425e;font-weight:600}
+.rating-feedback{border:1px solid var(--line);border-radius:10px}
+button{border-radius:9px;padding:10px 15px;font-size:14px;font-weight:bold;background:#e8eef5;color:#29425e}
+.lesson-nav a{background:var(--blue);border-radius:9px}
+.lesson-nav a:hover,.lesson-nav a.active{background:#1f4771}
+.lesson-section .lesson-note,.quiz-question{background:#f5f8fc;border:1px solid var(--line);border-radius:10px}
+.atelier{border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 3px 12px #20334a0a}
+.atelier h2{color:#234f7e}
+.atelier-art{background:#edf1f5;border-radius:12px}
+.atelier-side{background:#f5f8fc;border:1px solid var(--line);border-radius:12px}
+.atelier-choices button{border-radius:9px}
+.atelier-actions .main-action{background:var(--blue)}
+.atelier-nav button.active{background:var(--blue)}
+#viewer{z-index:20;inset:0;padding:25px}
+@media(max-width:650px){
+ body{padding:12px}
+ .header{gap:8px;margin-bottom:14px}
+ .header-left img,.header-right img{max-width:85px;max-height:42px}
+ .support-text{font-size:9px}
+ .learning-outcome,.atelier,.lesson-menu,.lesson-section{padding:15px}
+ #legend{width:100%;padding:13px}
+ .page-subtitle{font-size:16px}
+}
+
 </style>
 </head>
 
@@ -377,6 +425,7 @@ button:hover {
 
   
 <body>
+<div class="wrap">
   
 <div class="header">
  
@@ -385,10 +434,7 @@ button:hover {
     <div class="support-text">Podpořeno z programu O2 Chytrá škola.</div>
   </div>
 
-  <div class="header-center">
-    <h1>Od kresby k AI realitě</h1>
-    <h2>Jak AI pracovala s naším návrhem aneb limity AI</h2>
-  </div>
+
 
   
     <div class="header-right">
@@ -397,6 +443,8 @@ button:hover {
 
 </div>
 
+<h1 class="page-title">Od kresby k AI realitě</h1>
+<p class="page-subtitle">Jak AI pracovala s naším návrhem aneb limity AI</p>
 
   <div id="legend">
     <div class="legend-item"><div class="legend-color" style="background:#2ecc71"></div> AI výstup odpovídá původnímu návrhu </div>
@@ -826,5 +874,6 @@ document.getElementById("ai-quiz").addEventListener("reset", function () {
 
 </script>
 
+</div>
 </body>
 </html>
