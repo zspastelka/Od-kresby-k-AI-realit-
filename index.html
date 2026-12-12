@@ -326,6 +326,47 @@ button:hover {
   #pracovni-list .worksheet-line { min-height: 28px; }
 }
 
+
+/* INTERAKTIVNÍ ATELIÉR – nová podoba výukové aktivity */
+.atelier{background:#fff;border:1px solid #dce5ef;border-radius:18px;padding:22px;margin:22px 0;box-shadow:0 5px 18px #20334a0b}
+.atelier-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.atelier-kicker{font-size:12px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;color:#52749a}
+.atelier h2{color:#234f7e;margin:4px 0 8px}
+.atelier-intro{color:#526174;max-width:760px;margin:5px 0 18px}
+.atelier-progress{height:10px;background:#e8edf3;border-radius:20px;overflow:hidden;margin:12px 0 7px}
+.atelier-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#4a90e2,#78b4d9);transition:width .25s}
+.atelier-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#526174;font-size:13px;font-weight:bold}
+.atelier-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:18px;margin-top:18px}
+.atelier-art{background:#f1f4f7;border-radius:14px;padding:12px;display:flex;align-items:center;justify-content:center;min-height:320px}
+.atelier-art img{max-width:100%;max-height:520px;object-fit:contain;cursor:zoom-in;border-radius:8px}
+.atelier-side{background:#f7f9fc;border:1px solid #e2e8f0;border-radius:14px;padding:17px}
+.atelier-side h3{margin:0 0 8px;color:#315f91}
+.atelier-side p{margin:5px 0 12px;color:#526174}
+.atelier-choices{display:grid;gap:8px}
+.atelier-choices button{margin:0;text-align:left;padding:11px 12px;border:1px solid #cbd5e1;background:#fff;border-radius:9px;font-weight:600}
+.atelier-choices button.chosen{border:2px solid #315f91;background:#eaf2fb}
+.atelier-choices button:focus-visible,.atelier-nav button:focus-visible{outline:3px solid #8bb9e8;outline-offset:2px}
+.atelier-reflection{margin-top:15px}
+.atelier-reflection label{margin:0 0 6px}
+.atelier-reflection textarea{min-height:94px;background:#fff}
+.atelier-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.atelier-actions button{margin:0;padding:10px 14px}
+.atelier-actions .main-action{background:#315f91;color:#fff}
+.atelier-actions .reveal-action{background:#e8f4ed;color:#216342}
+.atelier-feedback{display:none;margin-top:13px;background:#eef5fb;border-left:4px solid #4a90e2;padding:12px;border-radius:8px}
+.atelier-feedback.show{display:block}
+.atelier-feedback img{display:block;max-width:100%;max-height:360px;object-fit:contain;margin:12px auto 0;border-radius:8px;background:#fff;cursor:zoom-in}
+.atelier-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:17px}
+.atelier-nav button{margin:0;width:34px;height:34px;padding:0;border-radius:50%;font-size:13px;background:#edf1f5;color:#42566e}
+.atelier-nav button.active{background:#315f91;color:#fff}
+.atelier-nav button.done{box-shadow:inset 0 0 0 2px #72a98a}
+.atelier-finish{display:none;text-align:center;padding:24px;background:#f1f6fb;border-radius:14px;margin-top:18px}
+.atelier-finish.show{display:block}
+.atelier-score{font-size:34px;font-weight:bold;color:#234f7e;margin:6px}
+.atelier-finish p{max-width:680px;margin:8px auto 15px}
+.atelier-small{font-size:12px;color:#64748b;margin-top:8px}
+@media(max-width:760px){.atelier{padding:15px}.atelier-layout{grid-template-columns:1fr}.atelier-art{min-height:210px}.atelier-art img{max-height:390px}}
+
 </style>
 </head>
 
@@ -388,7 +429,53 @@ button:hover {
   </div>
 </section>
 
-<div class="grid" id="board"></div>
+
+<section class="atelier" id="atelier">
+ <div class="atelier-head">
+  <div><div class="atelier-kicker">Interaktivní výuková aktivita</div><h2>Ateliér AI: obstál náš návrh?</h2></div>
+  <div class="atelier-small">13 žákovských experimentů · 7. A</div>
+ </div>
+ <p class="atelier-intro">Prohlédni si výsledek, který vytvořila umělá inteligence podle žákovského návrhu. Rozhodni, nakolik se jí podařilo zachovat původní záměr, a své hodnocení zdůvodni. Nakonec ho porovnej s hodnocením projektu.</p>
+ <div class="atelier-meta"><span id="atelierCounter">Návrh 1 z 13</span><span id="atelierStatus">Zatím ohodnoceno 0 z 13</span></div>
+ <div class="atelier-progress"><span id="atelierProgress"></span></div>
+ <div class="atelier-layout" id="atelierWork">
+  <div>
+   <div class="atelier-art"><img id="atelierImage" alt="Výsledek umělé inteligence – ukázka 1"></div>
+   <div class="atelier-nav" id="atelierNav" aria-label="Výběr návrhu"></div>
+  </div>
+  <div class="atelier-side">
+   <h3 id="atelierTitle">Návrh č. 1</h3>
+   <p>Jak podle tebe AI naložila s původní kresbou?</p>
+   <div class="atelier-choices" id="atelierChoices">
+    <button type="button" data-choice="green">🟢 Zachovala hlavní podobu návrhu</button>
+    <button type="button" data-choice="yellow">🟡 Některé části změnila</button>
+    <button type="button" data-choice="red">🔴 Výsledek se od návrhu výrazně odchýlil</button>
+   </div>
+   <div class="atelier-reflection">
+    <label for="atelierNote">Co tě k tomuto hodnocení vedlo?</label>
+    <textarea id="atelierNote" placeholder="Popiš, co AI zachovala, změnila nebo doplnila…"></textarea>
+   </div>
+   <div class="atelier-actions">
+    <button type="button" class="reveal-action" id="atelierReveal">Porovnat s hodnocením žáků</button>
+    <button type="button" id="atelierPrev">← Zpět</button>
+    <button type="button" class="main-action" id="atelierNext">Další návrh →</button>
+   </div>
+   <div class="atelier-feedback" id="atelierFeedback" aria-live="polite">
+    <strong id="atelierFeedbackTitle">Hodnocení projektu</strong>
+    <p id="atelierFeedbackText"></p>
+    <img id="atelierSolution" alt="Žákovské vyhodnocení ukázky">
+   </div>
+  </div>
+ </div>
+ <div class="atelier-finish" id="atelierFinish">
+  <div class="atelier-kicker">Ateliér dokončen</div>
+  <h2>Jak se ti dařilo hodnotit práci AI?</h2>
+  <div class="atelier-score" id="atelierScore">0 / 13</div>
+  <p id="atelierFinishText"></p>
+  <p id="atelierReflectionSummary"></p>
+  <button type="button" class="main-action" id="atelierAgain">Projít návrhy znovu</button>
+ </div>
+</section>
 
 
 
@@ -572,78 +659,97 @@ const borders = [
 
 
   
-// GENEROVÁNÍ KARET
-images.forEach((src, i) => {
-
-  const box = document.createElement("div");
-  box.className = "case";
-  box.style.border = "5px solid " + borders[i];
-
-  const title = document.createElement("h3");
-  title.textContent = "Kresba VS AI " + (i+1);
-
-  const imgBox = document.createElement("div");
-  imgBox.className = "img-box";
-
-  const img = document.createElement("img");
-img.src = src;
-
-// ✅ kliknutí zvětší obrázek
-img.onclick = () => {
-  document.getElementById("bigImg").src = src;
-  document.getElementById("viewer").style.display = "flex";
+// INTERAKTIVNÍ ATELIÉR – 13 návrhů
+const atelierData = images.map((src,i)=>({
+ image:src, solution:solutions[i], rating:borders[i] === "#2ecc71" ? "green" : borders[i] === "#f1c40f" ? "yellow" : "red"
+}));
+let atelierCurrent=0;
+const atelierAnswers=Array(atelierData.length).fill(null);
+const atelierNotes=Array(atelierData.length).fill("");
+const atelierRevealed=Array(atelierData.length).fill(false);
+const atelierLabels={
+ green:"AI výstup odpovídá původnímu návrhu.",
+ yellow:"AI návrh částečně změnila.",
+ red:"AI výstup je chybný nebo zavádějící."
 };
-
-
-  imgBox.appendChild(img);
-
-
-
-  const task = document.createElement("div");
-  task.className = "rating-task";
-  task.innerHTML = `
-    <p>Jak dobře podle tebe AI zvládla původní návrh?</p>
-    <div class="rating-options">
-      <button type="button" data-choice="green">🟢 Odpovídá návrhu</button>
-      <button type="button" data-choice="yellow">🟡 Částečně změnila návrh</button>
-      <button type="button" data-choice="red">🔴 Výsledek je chybný nebo zavádějící</button>
-    </div>
-    <div class="rating-feedback" aria-live="polite"></div>
-  `;
-
-  const choices = task.querySelectorAll(".rating-options button");
-  const feedback = task.querySelector(".rating-feedback");
-  choices.forEach((choice) => {
-    choice.addEventListener("click", () => {
-      choices.forEach((button) => button.classList.remove("selected"));
-      choice.classList.add("selected");
-      const selected = choice.dataset.choice;
-      const actual = borders[i] === "#2ecc71" ? "green" : borders[i] === "#f1c40f" ? "yellow" : "red";
-      const labels = {
-        green: "AI výstup odpovídá původnímu návrhu.",
-        yellow: "AI návrh částečně změnila.",
-        red: "AI výstup je chybný nebo zavádějící."
-      };
-      feedback.classList.add("visible");
-      feedback.innerHTML = "<strong>" + (selected === actual ? "Tvoje hodnocení souhlasí s hodnocením projektu." : "Tvoje hodnocení se liší od hodnocení projektu.") + "</strong>Hodnocení této ukázky: " + labels[actual];
-    });
-  });
-
-  const btnSolution = document.createElement("button");
-  btnSolution.className = "rating-reveal";
-  btnSolution.textContent = "Zobrazit žákovské hodnocení";
-  btnSolution.onclick = () => {
-    document.getElementById("bigImg").src = solutions[i];
-    document.getElementById("viewer").style.display = "flex";
-  };
-
-  box.appendChild(title);
-  box.appendChild(imgBox);
-  box.appendChild(task);
-  box.appendChild(btnSolution);
-
-  board.appendChild(box);
+const atelierChoices=document.getElementById("atelierChoices");
+function drawAtelierNav(){
+ const nav=document.getElementById("atelierNav");
+ nav.innerHTML="";
+ atelierData.forEach((item,i)=>{
+  const b=document.createElement("button");
+  b.type="button";b.textContent=i+1;
+  b.title="Přejít na návrh "+(i+1);
+  if(i===atelierCurrent)b.classList.add("active");
+  if(atelierAnswers[i])b.classList.add("done");
+  b.addEventListener("click",()=>{saveAtelierNote();atelierCurrent=i;renderAtelier();});
+  nav.appendChild(b);
+ });
+}
+function saveAtelierNote(){atelierNotes[atelierCurrent]=document.getElementById("atelierNote").value;}
+function renderAtelier(){
+ const item=atelierData[atelierCurrent];
+ document.getElementById("atelierCounter").textContent="Návrh "+(atelierCurrent+1)+" z "+atelierData.length;
+ document.getElementById("atelierStatus").textContent="Zatím ohodnoceno "+atelierAnswers.filter(Boolean).length+" z "+atelierData.length;
+ document.getElementById("atelierProgress").style.width=((atelierAnswers.filter(Boolean).length)/atelierData.length*100)+"%";
+ document.getElementById("atelierTitle").textContent="Návrh č. "+(atelierCurrent+1);
+ const img=document.getElementById("atelierImage");img.src=item.image;img.alt="Výsledek umělé inteligence – ukázka "+(atelierCurrent+1);
+ document.getElementById("atelierNote").value=atelierNotes[atelierCurrent];
+ atelierChoices.querySelectorAll("button").forEach(b=>b.classList.toggle("chosen",atelierAnswers[atelierCurrent]===b.dataset.choice));
+ document.getElementById("atelierPrev").disabled=atelierCurrent===0;
+ document.getElementById("atelierNext").textContent=atelierCurrent===atelierData.length-1?"Dokončit hodnocení ✓":"Další návrh →";
+ const feedback=document.getElementById("atelierFeedback");
+ feedback.classList.toggle("show",atelierRevealed[atelierCurrent]);
+ document.getElementById("atelierSolution").src=item.solution;
+ document.getElementById("atelierFeedbackTitle").textContent=atelierAnswers[atelierCurrent]===item.rating?"Tvé hodnocení souhlasí s hodnocením projektu.":"Porovnej svůj pohled s hodnocením projektu.";
+ document.getElementById("atelierFeedbackText").textContent="Hodnocení této ukázky: "+atelierLabels[item.rating];
+ drawAtelierNav();
+}
+atelierChoices.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+ atelierAnswers[atelierCurrent]=b.dataset.choice;
+ document.getElementById("atelierStatus").textContent="Zatím ohodnoceno "+atelierAnswers.filter(Boolean).length+" z "+atelierData.length;
+ renderAtelier();
+}));
+document.getElementById("atelierNote").addEventListener("input",saveAtelierNote);
+document.getElementById("atelierReveal").addEventListener("click",()=>{
+ saveAtelierNote();atelierRevealed[atelierCurrent]=true;
+ document.getElementById("atelierFeedback").classList.add("show");
+ document.getElementById("atelierFeedbackTitle").textContent=atelierAnswers[atelierCurrent]===atelierData[atelierCurrent].rating?"Tvé hodnocení souhlasí s hodnocením projektu.":"Porovnej svůj pohled s hodnocením projektu.";
+ document.getElementById("atelierFeedbackText").textContent="Hodnocení této ukázky: "+atelierLabels[atelierData[atelierCurrent].rating];
+ document.getElementById("atelierSolution").src=atelierData[atelierCurrent].solution;
 });
+document.getElementById("atelierPrev").addEventListener("click",()=>{saveAtelierNote();if(atelierCurrent>0){atelierCurrent--;renderAtelier();}});
+document.getElementById("atelierNext").addEventListener("click",()=>{
+ saveAtelierNote();
+ if(atelierCurrent<atelierData.length-1){atelierCurrent++;renderAtelier();return;}
+ const answered=atelierAnswers.filter(Boolean).length;
+ const matched=atelierAnswers.filter((v,i)=>v&&v===atelierData[i].rating).length;
+ document.getElementById("atelierWork").style.display="none";
+ document.getElementById("atelierNav").style.display="none";
+ document.getElementById("atelierFinish").classList.add("show");
+ document.getElementById("atelierScore").textContent=matched+" / "+answered;
+ document.getElementById("atelierFinishText").textContent="Ohodnotil/a jsi "+answered+" ze 13 návrhů. U "+matched+" z nich se tvůj odhad shodoval s hodnocením projektu. Nejde o známku – důležité je umět svůj názor vysvětlit.";
+ const written=atelierNotes.filter(x=>x.trim()).length;
+ document.getElementById("atelierReflectionSummary").textContent="Ke "+written+" návrhům sis zapsal/a vlastní postřeh. Vrať se k nim a zkus porovnat, jaké změny AI udělala.";
+ document.getElementById("atelierFinish").scrollIntoView({behavior:"smooth",block:"center"});
+});
+document.getElementById("atelierAgain").addEventListener("click",()=>{
+ atelierCurrent=0;atelierAnswers.fill(null);atelierNotes.fill("");atelierRevealed.fill(false);
+ document.getElementById("atelierWork").style.display="grid";
+ document.getElementById("atelierNav").style.display="flex";
+ document.getElementById("atelierFinish").classList.remove("show");
+ renderAtelier();
+ document.getElementById("atelier").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("atelierImage").addEventListener("click",()=>{
+ document.getElementById("bigImg").src=atelierData[atelierCurrent].image;
+ document.getElementById("viewer").style.display="flex";
+});
+document.getElementById("atelierSolution").addEventListener("click",()=>{
+ document.getElementById("bigImg").src=atelierData[atelierCurrent].solution;
+ document.getElementById("viewer").style.display="flex";
+});
+renderAtelier();
 
 // ZAVŘENÍ
 function closeViewer(){
