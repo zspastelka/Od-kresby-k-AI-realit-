@@ -419,6 +419,33 @@ button{border-radius:9px;padding:10px 15px;font-size:14px;font-weight:bold;backg
 .intro-text p{margin:0 0 10px}
 .intro-text p:last-child{margin-bottom:0}
 @media(max-width:600px){.intro-text{padding:16px;margin:14px 0 22px}}
+
+/* SJEDNOCENÍ ROZMĚRŮ S MATERIÁLEM ODHALUJEME NESROVNALOSTI */
+.intro-text{
+  max-width:none;
+  margin:0 0 18px;
+  padding:22px;
+  background:var(--blue2);
+  border:1px solid #d6e5f6;
+  border-radius:16px;
+  box-shadow:0 3px 12px #20334a0a;
+  line-height:1.55;
+  color:var(--ink);
+  font-size:1rem;
+}
+.intro-text p{margin:5px 0}
+.learning-outcome,.atelier,.lesson-menu,.lesson-section{
+  width:100%;
+  max-width:none;
+  margin:0 0 18px;
+  padding:22px;
+  border-radius:16px;
+}
+@media(max-width:650px){
+  .intro-text{padding:15px;margin-bottom:18px}
+  .learning-outcome,.atelier,.lesson-menu,.lesson-section{padding:15px}
+}
+
 </style>
 </head>
 
