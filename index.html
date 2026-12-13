@@ -575,6 +575,7 @@ button{border-radius:9px;padding:10px 15px;font-size:14px;font-weight:bold;backg
   </div>
  </div>
  <div class="atelier-finish" id="atelierFinish">
+  <p id="atelierFinishText"></p>
   <p id="atelierReflectionSummary"></p>
   <button type="button" class="main-action" id="atelierAgain">Projít návrhy znovu</button>
  </div>
@@ -817,6 +818,7 @@ document.getElementById("atelierNext").addEventListener("click",()=>{
  if(atelierCurrent<atelierData.length-1){atelierCurrent++;renderAtelier();return;}
  const answered=atelierAnswers.filter(Boolean).length;
  const matched=atelierAnswers.filter((v,i)=>v&&v===atelierData[i].rating).length;
+ document.getElementById("atelierFinishText").textContent="Ohodnotil/a jsi "+answered+" ze 13 návrhů. U "+matched+" z nich se tvůj odhad shodoval s hodnocením projektu. Nejde o známku – důležité je umět svůj názor vysvětlit.";
  document.getElementById("atelierWork").style.display="none";
  document.getElementById("atelierNav").style.display="none";
  document.getElementById("atelierFinish").classList.add("show");
